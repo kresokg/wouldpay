@@ -1,0 +1,12 @@
+{
+  "name": "wouldpay",
+  "version": "0.1.0",
+  "description": "Find software, marketing and automation ideas people would pay for, from public posts on Reddit, Hacker News, Stack Exchange, GitHub, app reviews and more.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "wouldpay": {
+      "command": "wouldpay",
+      "args": ["mcp"]
+    }
+  }
+}

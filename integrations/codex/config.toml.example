@@ -1,0 +1,4 @@
+# Add this to ~/.codex/config.toml
+[mcp_servers.wouldpay]
+command = "wouldpay"
+args = ["mcp"]

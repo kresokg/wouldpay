@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.nicegui/
+*.db
+
+# Personal notes for AI coding tools (kept out of git)
+CLAUDE.local.md

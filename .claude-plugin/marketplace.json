@@ -1,0 +1,11 @@
+{
+  "name": "wouldpay",
+  "owner": { "name": "kresokg" },
+  "plugins": [
+    {
+      "name": "wouldpay",
+      "source": "./integrations/claude-code",
+      "description": "Find software, marketing and automation ideas people would pay for, from public posts on Reddit, Hacker News, Stack Exchange, GitHub, app reviews and more."
+    }
+  ]
+}

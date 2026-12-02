@@ -1,0 +1,5 @@
+description = "Show what kinds of software are earning money (claimed revenue)"
+prompt = """
+Call the find_proof MCP tool with topic "{{args}}" (empty if none) and limit 20. Group results into patterns and say
+clearly that the numbers are unverified claims. Finish with 3 lessons for a solo developer.
+"""
