@@ -10,3 +10,14 @@ dist/
 
 # Personal notes for AI coding tools (kept out of git)
 CLAUDE.local.md
+
+# Secrets: never commit keys (see .env.example and docs/configuration.md)
+.env
+.env.*
+!.env.example
+keys.toml
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store

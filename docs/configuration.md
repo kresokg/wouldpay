@@ -65,6 +65,8 @@ The prompt is sent on standard input. Keep the safety flags (see [AI analysis](a
 Keys live in `~/.config/wouldpay/keys.toml` (only you can read it), for example `brave_api_key = "..."` and
 `trustmrr_api_key = "..."`. The web app writes it for you. Environment variables `BRAVE_API_KEY`,
 `TRUSTMRR_API_KEY` and `GITHUB_TOKEN` also work.
+[`.env.example`](../.env.example) lists every environment variable WouldPay reads. WouldPay does not load a
+`.env` file by itself: run `set -a; source .env; set +a` first. Git ignores `.env` and `keys.toml`.
 Old settings files with `reddit_enabled` / `hn_enabled` are converted automatically.
 
 ## Where data is stored

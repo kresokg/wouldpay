@@ -35,6 +35,9 @@ cd ~/Projects/wouldpay
 ./scripts/install.sh
 ```
 
+You need Python 3.11 or newer. The install script is made for Ubuntu. On other systems you can install it by
+hand with `python3 -m venv .venv && .venv/bin/pip install -e .` and start it with `.venv/bin/wouldpay`.
+
 Then open **WouldPay** from your desktop or the app menu. Click **Refresh data** once; the first run takes a
 few minutes because requests are spaced out politely.
 
@@ -79,6 +82,17 @@ WouldPay ships with no API keys and no data. You bring your own Brave Search key
 revenue, your own TrustMRR key) and must follow those services' terms. TrustMRR data must never be republished:
 the app keeps it on your computer only. App Store lookups use Apple's public iTunes Search API, with no key.
 Details in [Privacy, safety and data rules](docs/privacy-and-safety.md#third-party-services).
+
+## API keys
+
+All keys are optional. Save them in the app (Settings) or set environment variables; [`.env.example`](.env.example)
+lists them all. Never commit a key: git ignores `.env` and `keys.toml`.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and the ground rules
+(privacy, polite fetching, TrustMRR terms), and follow the [Code of Conduct](CODE_OF_CONDUCT.md). To report a
+security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## License
 
