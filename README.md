@@ -6,6 +6,10 @@ Find **software, marketing and automation ideas that people would actually pay f
 Reddit (through web search), Hacker News, Stack Exchange, GitHub issues, dev.to, Bluesky, App Store reviews, RSS feeds (with ready-made suggestions you can switch on and off), web search and your own imports.
 You pick which sources to use. Everything runs locally on your computer.
 
+![A quick tour of the WouldPay web app: Ideas, Branches, What earns and Notebook](docs/media/pages-tour.gif)
+
+<sub>Screenshots and recordings use made-up demo posts. Product names like ReportPilot and DashDeck are invented.</sub>
+
 - **Money first.** Ideas rank higher when people say they'd pay, already pay for a worse tool, or lose time every week.
   **Money proof** adds evidence by trust level: verified revenue (TrustMRR, your key), listed competitor prices,
   budgets people posted to get it built, and claimed revenue.
@@ -26,6 +30,17 @@ You pick which sources to use. Everything runs locally on your computer.
   Claude Code, Gemini CLI, Codex and the ChatGPT app.
 - **Optional AI** through the subscriptions you already have (Claude Code, Codex CLI, Gemini CLI). No API keys.
 - **Private by design.** Only public posts, read slowly. No usernames or profile data are ever stored. English only.
+
+## See it
+
+| | |
+| --- | --- |
+| ![Ideas page with idea cards, scores and ratings](docs/media/ideas.png) | ![Details of one idea: why it ranks, buyers, prices and money proof](docs/media/details.png) |
+| **Ideas:** each card is one idea, with a score out of 100 and six ratings. | **Details:** why it ranks, likely buyers, workarounds, price anchors and money proof. |
+| ![Competitors dialog with prices and a price suggestion](docs/media/competitors.png) | ![The ranked ideas in the terminal](docs/media/terminal-ideas.png) |
+| **Competitors:** who already sells it, at what price, and a suggested price. | **Terminal:** the same ranking with `wouldpay ideas`. |
+
+More screenshots and a walk through every page: [Screenshots and tour](docs/screenshots.md).
 
 ## Install (Ubuntu)
 
@@ -61,6 +76,7 @@ few minutes because requests are spaced out politely.
 ## Documentation
 
 - [Getting started](docs/getting-started.md)
+- [Screenshots and tour](docs/screenshots.md)
 - [Using the web app](docs/web-app.md)
 - [Sources and import](docs/sources.md)
 - [Business branches](docs/branches.md)
