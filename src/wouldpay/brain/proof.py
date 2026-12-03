@@ -16,6 +16,52 @@ REVENUE_AFTER = re.compile(
 )
 REVENUE_BEFORE = re.compile(r"\b(mrr|arr|revenue)\s*(?:of|is|at|hit|reached|crossed|:|=)?\s*\$\s?" + _NUM + r"\s?(k|m)?", re.I)
 CUSTOMERS = re.compile(r"\b" + _NUM + r"\s?(k)?\+?\s+(paying\s+)?(customers|subscribers|clients|paid users)\b", re.I)
+# Words just before an amount that say it is a price someone pays, not money someone earns:
+# "too expensive at $300/month", "we pay $49 per month for Zapier", "it costs $20/mo".
+PRICE_CUE = re.compile(
+    r"\b(pay|pays|paying|paid|spend|spends|spending|spent|cost|costs|costing|price|priced|pricing|charge|charges|"
+    r"charging|charged|fee|fees|bill|billed|billing|expensive|pricey|overpriced|cheap|cheaper|afford|budget|"
+    r"subscription|subscribe|plan|tier|upgrade|license|for only|for just|starts at|starting at)\b",
+    re.I,
+)
+# Words that say the amount is earned. When both kinds appear, the one closest to the amount wins.
+EARN_CUE = re.compile(
+    r"\b(make|makes|making|made|earn|earns|earning|earned|generate|generates|generating|generated|bring in|brings in|"
+    r"bringing in|brought in|hit|hits|hitting|reached|reach|crossed|cross|grew|grow|growing|revenue|mrr|arr|"
+    r"profit|profitable|sales|income|now at|we're at|we are at|i'm at|i am at)\b",
+    re.I,
+)
+# Words just after an amount that say it is a price: "$29/month plan", "$10 per month per seat".
+PRICE_AFTER = re.compile(r"\s*(?:for (?:the |a |an |our |their )?(?:\w+ )?)?(plan|tier|subscription|per (?:user|seat|license))\b",
+                         re.I)
+# A buyer talking about what they pay or would pay ("too expensive", "we pay", "I'd pay").
+BUYER_VOICE = re.compile(r"\b(too expensive|overpriced|too pricey|we pay|i pay|we're paying|i'm paying|paying for)\b", re.I)
+# Units that always mean earned money, whatever words are around them.
+EARNED_UNITS = re.compile(r"mrr|arr|revenue|sales|profit", re.I)
+
+
+def _is_price(text: str, m: re.Match) -> bool:
+    """True if a "$X a month" match reads as a price someone pays, not money someone earns.
+
+    Looks at the words between the start of the sentence and the amount (up to 60 letters), and just after it.
+    """
+    before = text[max(0, m.start() - 60):m.start()]
+    before = re.split(r"[.!?\n;]", before)[-1]
+    cues = [(c.end(), "price") for c in PRICE_CUE.finditer(before)] + \
+           [(c.end(), "earn") for c in EARN_CUE.finditer(before)]
+    if cues and max(cues)[1] == "price":
+        return True
+    return not cues and bool(PRICE_AFTER.match(text, m.end()))
+
+
+def _revenue_after(text: str) -> re.Match | None:
+    """The first "$X MRR" / "$X a month" style amount that is earned money, skipping prices and cost complaints."""
+    for m in REVENUE_AFTER.finditer(text):
+        if EARNED_UNITS.fullmatch(m.group(3).split()[-1]) or not _is_price(text, m):
+            return m
+    return None
+
+
 SOLD = re.compile(r"\b(sold|acquired|exited)\b.{0,30}\b(my|our|the)\s+(saas|app|startup|business|company|side ?project|product)\b"
                   r"|\b(my|our)\s+(saas|app|startup|side ?project)\b.{0,20}\b(got acquired|was acquired|sold)\b", re.I)
 
@@ -59,7 +105,7 @@ def extract(post: Post) -> ProofPost | None:
         return None  # a question asking for a tool is not a revenue story
     monthly: float | None = None
     claim = ""
-    m = REVENUE_AFTER.search(text)
+    m = _revenue_after(text)
     if m:
         value = _amount(m.group(1), m.group(2))
         unit = m.group(3).lower()
@@ -84,6 +130,8 @@ def extract(post: Post) -> ProofPost | None:
                 claim = f"{_fmt(value)} revenue"
     customers = None
     c = CUSTOMERS.search(text)
+    if c and not claim and (sig.pay_intent or BUYER_VOICE.search(text)):
+        c = None  # "my agency with 14 clients ... too expensive": a buyer describing themselves, not a founder
     if c:
         customers = int(_amount(c.group(1), c.group(2)))
         if not claim:

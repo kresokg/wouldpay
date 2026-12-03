@@ -11,6 +11,12 @@ A post must mention software words (app, tool, automate, spreadsheet, API, workf
 physical businesses (restaurants, shops, apparel, real estate…) are dropped. Revenue stories go to **What earns**
 instead of the idea list.
 
+A revenue story needs a founder talking about money they earn ("my app makes $3k a month", "$2k MRR"). Prices
+someone pays are not revenue: "too expensive at $300/month", "we pay $49 a month for Zapier", "it costs $20/mo" or
+"$15/month for the pro plan" are skipped. The words nearest the amount decide ("costs", "pay", "expensive" mean a
+price; "makes", "hit", "revenue" mean earnings). A buyer describing their own business ("my agency with 14 clients,
+it's too expensive") is not counted as a founder's customers either.
+
 ## Step 1b: noise filters
 
 Each filter can be switched off in **Settings → Noise filters**. Nothing is deleted: hidden posts are listed in
